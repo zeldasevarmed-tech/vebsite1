@@ -1,0 +1,63 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HelliShops — ворота на заказ с установкой</title>
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#07080a;color:#f4f4f6;font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif}
+.w{max-width:1080px;margin:auto;padding:0 20px}section{padding:56px 0}h1{font-size:clamp(34px,6vw,66px);line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}h2{font-size:clamp(26px,4vw,38px);margin-bottom:24px}p,small,li{color:#a7a9b3}
+a{color:inherit;text-decoration:none}nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:12px}.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px}
+.btn{display:inline-block;background:#fff;color:#07080a;border:0;border-radius:10px;padding:12px 22px;font:600 16px inherit;cursor:pointer}.ghost{background:#17181d;color:#fff}
+.hero{position:relative;overflow:hidden;text-align:center;padding:80px 0 40px}.hero:before{content:"";position:absolute;inset:-40% -10% 30%;background:repeating-linear-gradient(115deg,transparent 0 60px,#ff3b4f55 100px,transparent 140px 190px);filter:blur(26px);-webkit-mask:radial-gradient(#000,transparent 70%)}.hero>*{position:relative}.hero p{max-width:620px;margin:0 auto 26px}
+.gate{max-width:760px;margin:44px auto 0;display:block;width:100%}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.c{background:#101116;border:1px solid #24262e;border-radius:16px;padding:22px}.price{font-size:26px;font-weight:700;margin:8px 0}
+label{display:block;font-size:14px;margin:12px 0 4px}input,select{width:100%;background:#07080a;color:#fff;border:1px solid #30323c;border-radius:10px;padding:12px;font:inherit}.ck{display:flex;gap:8px;align-items:center}.ck input{width:auto}
+#total{font-size:40px;font-weight:700;margin:14px 0}.av{width:44px;height:44px;border-radius:50%;background:#2a2c35;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+details{border-bottom:1px solid #24262e;padding:14px 0}
+#float{position:fixed;right:16px;bottom:16px;width:290px;background:#15161c;border:1px solid #ff3b4f88;border-radius:16px;padding:18px;z-index:5}#x{position:absolute;right:10px;top:6px;background:0;border:0;color:#fff;font-size:22px;cursor:pointer}
+#cookie{position:fixed;left:16px;bottom:16px;max-width:340px;background:#15161c;border:1px solid #30323c;border-radius:14px;padding:14px;z-index:6;font-size:14px}[hidden]{display:none!important}
+@media(max-width:700px){#float{left:12px;right:12px;width:auto}#cookie{bottom:auto;top:12px;right:16px}}
+@media print{#float,#cookie{display:none!important}}
+</style></head><body>
+<div class="w"><nav><a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#000" stroke="#555"/><path d="M10 31V13M16 31V10M24 31V10M30 31V13M10 21H30" stroke="#fff" stroke-width="3" fill="none"/></svg>HelliShops</a><span><a href="#cat">Цены</a> &nbsp; <a href="#calc">Калькулятор</a> &nbsp; <a href="#rev">Отзывы</a></span><a class="btn" href="#form">Заказать замер</a></nav></div>
+<header class="hero"><div class="w"><h1 id="title">Ворота под ваш дом<br>с установкой под ключ</h1><p>Бесплатный замер и точная смета до начала работ. Изготавливаем по вашим размерам и устанавливаем надёжные ворота уже более 5 лет.</p><a class="btn" href="#calc">Рассчитать стоимость</a> <a class="btn ghost" href="#form">Вызвать замерщика</a>
+<svg class="gate" viewBox="0 0 760 240" role="img" aria-label="Чёрные откатные ворота"><g fill="#1b1c22" stroke="#4a4d59"><rect x="20" y="30" width="44" height="190"/><rect x="696" y="30" width="44" height="190"/><rect x="72" y="56" width="616" height="150"/></g><path id="bars" stroke="#8b8f9d" stroke-width="7" fill="none"/><path d="M0 220H760" stroke="#ff3b4f" stroke-width="3"/></svg></div></header>
+<main class="w">
+<section><h2>Почему ставят ворота у нас</h2><div class="g"><div class="c"><h3>Цена известна заранее</h3><p>Фиксируем стоимость в договоре после замера.</p></div><div class="c"><h3>Крепкое основание</h3><p>Заливаем опорные столбы, чтобы ворота не перекосило.</p></div><div class="c"><h3>Всё в одних руках</h3><p>Замер, изготовление, монтаж и автоматика.</p></div></div></section>
+<section id="cat"><h2>Каталог и цены</h2><div class="g" id="items"></div><p><small>Цены ориентировочные. Точную сумму называем после замера.</small></p></section>
+<section id="calc"><h2>Калькулятор</h2><div class="g"><div class="c"><label for="type">Тип ворот</label><select id="type"></select><label for="wid">Ширина проёма, м: <b id="wv">4</b></label><input id="wid" type="range" min="3" max="6" step="0.5" value="4"><label for="post">Залить опорные столбы (5 000 ₽ за столб)</label><select id="post"><option>0</option><option>1</option><option selected>2</option><option>3</option></select><label class="ck"><input type="checkbox" id="auto">Автоматика, 35 000 ₽</label><label class="ck"><input type="checkbox" id="door">Калитка, 18 000 ₽</label></div><div class="c"><p>Примерная стоимость</p><div id="total"></div><p>Каждый метр шире 4 м добавляет 8 000 ₽.</p><br><a class="btn" href="#form">Отправить расчёт в заявке</a></div></div></section>
+<section><h2>Как мы работаем</h2><ol class="g"><li class="c">Вы оставляете заявку</li><li class="c">Замерщик приезжает и считает смету</li><li class="c">Подписываем договор и изготавливаем</li><li class="c">Монтируем и проверяем вместе с вами</li></ol></section>
+<section id="rev"><h2>Отзывы клиентов</h2><p>Это примеры оформления. Замените их настоящими отзывами перед запуском.</p><br><div class="g" id="reviews"></div></section>
+<section id="form"><h2>Бесплатный замер</h2><form class="c" id="f"><label for="n">Имя</label><input id="n" required><label for="t">Телефон</label><input id="t" type="tel" required pattern="[0-9+ ()\-]{10,}"><label for="a">Адрес или посёлок</label><input id="a"><label class="ck"><input type="checkbox" required>Согласен на обработку персональных данных</label><br><button class="btn">Отправить заявку</button><p id="msg" role="status"></p></form></section>
+<section><h2>Частые вопросы</h2><details><summary>Сколько стоит замер?</summary><p>Замер бесплатный.</p></details><details><summary>Можно свой размер и цвет?</summary><p>Да, ворота изготавливаются на заказ.</p></details></section></main>
+<footer class="w" style="padding:30px 20px 220px"><small>© HelliShops. Телефон, адрес, реквизиты и политика конфиденциальности: добавить перед запуском.</small></footer>
+<aside id="float"><button id="x" aria-label="Закрыть">×</button><b id="ft">Замер бесплатно</b><p>Приедем, измерим проём и назовём цену до начала работ.</p><a class="btn" href="#form">Записаться</a></aside>
+<div id="cookie" hidden>Разрешить файлы cookie для аналитики и рекламы? <button class="btn" id="yes">Разрешить</button> <button class="btn ghost" id="no">Нет</button></div>
+<script>
+// НАСТРОЙКИ: заполните перед запуском
+const CONFIG={MESSENGER:"",   // WhatsApp: https://wa.me/79990000000  |  Telegram: https://t.me/ваш_ник
+CRM_URL:"",                   // адрес веб-приложения из crm.gs
+METRIKA_ID:"",VK_PIXEL:""};   // счётчики для ретаргетинга
+const $=id=>document.getElementById(id),rub=n=>n.toLocaleString("ru-RU")+" ₽";
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const TYPES=[["Откатные ворота",69900,"Не занимают место при открывании"],["Распашные ворота",39900,"Простые и надёжные"],["Секционные гаражные",69900,"Тёплые, поднимаются под потолок"]];
+TYPES.forEach(([n,p,d],i)=>{$("items").innerHTML+=`<div class="c"><h3>${n}</h3><p>${d}</p><div class="price">от ${rub(p)}</div><a class="btn ghost" href="#calc" onclick="pick(${i})">Рассчитать</a></div>`;$("type").add(new Option(n,i))});
+$("items").innerHTML+=[["Заливка опорного столба",5000],["Калитка",18000],["Автоматика с монтажом",35000]].map(([n,p])=>`<div class="c"><h3>${n}</h3><div class="price">${rub(p)}</div></div>`).join("");
+function calc(){const w=+$("wid").value,s=TYPES[$("type").value][1]+Math.max(0,w-4)*8000+$("post").value*5000+($("auto").checked?35000:0)+($("door").checked?18000:0);$("wv").textContent=w;$("total").textContent=rub(s);return s}
+function pick(i){$("type").value=i;calc()}
+["type","wid","post","auto","door"].forEach(i=>$(i).addEventListener("input",calc));calc();
+$("bars").setAttribute("d",Array.from({length:23},(_,i)=>`M${95+i*26} 60V202`).join("")+"M72 92H688M72 172H688");
+$("reviews").innerHTML=[["АК","Алексей К.","Откатные ворота","Приехали вовремя, смета не изменилась."],["МС","Марина С.","Распашные с калиткой","Всё объяснили, после монтажа убрали участок."],["ДР","Дмитрий Р.","Гаражные секционные","Гараж стал теплее, открывать удобно."]].map(([a,n,t,x])=>`<div class="c"><div class="av">${a}</div><b>${n}</b><br><small>${t}, пример отзыва</small><p>${x}</p></div>`).join("");
+$("f").addEventListener("submit",async e=>{e.preventDefault();
+const lead={name:$("n").value,phone:$("t").value,address:$("a").value,type:TYPES[$("type").value][0],width:$("wid").value,posts:$("post").value,auto:$("auto").checked?"да":"нет",door:$("door").checked?"да":"нет",total:calc(),source:location.search};
+const text=`Заявка HelliShops\n${lead.name}, ${lead.phone}\n${lead.address}\n${lead.type}, ${lead.width} м, столбов: ${lead.posts}, автоматика: ${lead.auto}, калитка: ${lead.door}\nРасчёт: ${rub(lead.total)}`;
+if(!CONFIG.MESSENGER&&!CONFIG.CRM_URL){$("msg").textContent="Сайт ещё не подключён: заявка не отправлена.";return}
+if(CONFIG.MESSENGER){const u=CONFIG.MESSENGER+"?text="+encodeURIComponent(text);window.open(u,"_blank")||(location.href=u)}
+if(CONFIG.CRM_URL){try{await fetch(CONFIG.CRM_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify(lead)})}catch(err){$("msg").textContent="Не удалось отправить. Позвоните нам.";return}}
+set("lead","1");window.ym&&CONFIG.METRIKA_ID&&ym(+CONFIG.METRIKA_ID,"reachGoal","lead");
+$("msg").textContent=CONFIG.MESSENGER?"Нажмите «Отправить» в открывшемся мессенджере.":"Заявка отправлена. Мы свяжемся с вами."});
+// Возвращающимся посетителям без заявки — другой оффер
+if(get("seen")&&!get("lead")){$("ft").textContent="Всё ещё выбираете ворота?";}set("seen","1");
+$("x").onclick=()=>$("float").hidden=true;
+function js(src){const s=document.createElement("script");s.async=true;s.src=src;document.head.append(s)}
+function track(){if(CONFIG.METRIKA_ID){window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)};ym.l=Date.now();js("https://mc.yandex.ru/metrika/tag.js");ym(+CONFIG.METRIKA_ID,"init",{clickmap:true})}
+if(CONFIG.VK_PIXEL){window._tmr=[{id:CONFIG.VK_PIXEL,type:"pageView",start:Date.now()}];js("https://top-fwz1.mail.ru/js/code.js")}}
+if(get("ok")==="1")track();else if(!get("ok"))$("cookie").hidden=false;
+$("yes").onclick=()=>{set("ok","1");$("cookie").hidden=true;track()};$("no").onclick=()=>{set("ok","0");$("cookie").hidden=true};
+</script></body></html>
